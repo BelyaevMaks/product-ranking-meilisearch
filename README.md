@@ -44,11 +44,14 @@ flowchart LR
 
 ---
 
-## Быстрый старт (Docker Compose)
+## Быстрый старт (Docker Compose + Демо-каталог)
 
 ```bash
 cp .env.example .env
 docker compose up -d --build
+
+# Загрузить синтетический каталог (20 товаров, 4 стратегии скоринга) в Meilisearch
+python src/seed_demo.py
 ```
 
 После запуска:
@@ -61,12 +64,13 @@ docker compose up -d --build
 ```bash
 pip install -r requirements.txt
 docker compose up -d meilisearch
+python src/seed_demo.py
 
 # Запуск FastAPI
 uvicorn api_service:app --app-dir src --host 0.0.0.0 --port 8000
 
-# Проверка пайплайна без записи в индекс
-PIPELINE_SKIP_INDEX=1 python src/check_pipeline.py
+# Или генерация CSV без запущенного Meilisearch:
+python src/seed_demo.py --dry-run
 ```
 
 ---
