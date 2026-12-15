@@ -9,7 +9,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -43,10 +43,10 @@ _DEMO_CATALOG_ITEMS = [
     ("Leather Chelsea Boots", "NorthPeak", "Обувь", "female", 22500, 26000, 4, False, 80),
     ("Ribbed Merino Beanie", "NordicLine", "Аксессуары", "unisex", 2900, None, 40, False, 20),
     ("Ripstop Crossbody Bag", "UrbanGrid", "Аксессуары", "unisex", 6400, 7500, 16, True, 14),
-    ("Insulated Nylon Anorak", "NorthPeak", "Куртки", "male", 19800, None, 0, False, 120),
+    ("Insulated Nylon Anorak", "NorthPeak", "Куртки", "male", 19800, None, 3, False, 120),
     ("Canvas Chore Jacket", "DenimWorks", "Куртки", "unisex", 14200, 16800, 7, False, 42),
     ("Thermal Base Leggings", "TrailLab", "Брюки", "female", 5900, None, 19, True, 22),
-    ("Archive Wool Coat", "NordicLine", "Пальто", "female", 28900, 34000, 0, False, 180),
+    ("Archive Wool Coat", "NordicLine", "Пальто", "female", 28900, 34000, 2, False, 180),
 ]
 
 
@@ -152,7 +152,7 @@ def seed_demo(
     meta = {
         "as_of_date": ref_date.isoformat(),
         "demo_seed": True,
-        "generated_at": datetime.utcnow().isoformat() + "Z",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
         "score_window": {"mode": "demo", "days": 30, "end": ref_date.isoformat()},
     }
     (out_dir / "pipeline_run_metadata.json").write_text(
